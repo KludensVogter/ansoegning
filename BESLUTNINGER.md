@@ -45,6 +45,7 @@ Nye fakta, oplyst af Joel til NTI-udgaven:
 - **Kortene under Bidrag åbner sig ved hover eller klik.** Ét er altid åbent, og de andre viser kun titlen. Det erstatter kort, der vender sig.
 - **Kompetencerne vokser til infovinduer.** Tagget bliver selv til vinduet. Vinduet fanger ikke musen, så man kan glide fra værktøj til værktøj.
 - **På mobil ligger demoer og git-historik bag en knap.** De glider op over fokuspunktet og får hele skærmen. Skærmbilledet åbnes også fra en knap.
+- **En tydelig besked i starten fortæller, at man skal rulle.** Joel bad om det. Med mus står der "Rul ned med musehjulet", på telefoner og tablets "Swipe op for at se mere". Den kommer efter introen, forsvinder for altid ved første scroll og vises ikke i den rolige udgave. På smalle skærme står den, hvor tælleren ellers står. Den erstatter den lille "Scroll"-markør.
 - **Kopierne fanger ikke musehjulet unødigt.** RFAtool viser de families, der er plads til. Træet i KNtool kan kun rulle, når indholdet er højere end feltet.
 - **Kopierne viser kun det, skærmbillederne viser.** Klassifikationskoder og menupunkter er taget fra billederne. Knapper, hvis funktion ikke kan ses, er med som udseende, men gør ikke noget.
 - **Fallback-tegningen følger det nye hus.** Rem og spær hører til Konstruktion, tag og gavl til Arkitekt, og MEP vises som kanal og taghætte.

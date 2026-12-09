@@ -104,6 +104,12 @@ else document.documentElement.classList.add("reduced");
 <!-- Viser, hvilket fokuspunkt man står ved -->
 <div class="counter" id="counter" aria-hidden="true"><b>01</b><span>/ 09</span><em>Start</em></div>
 
+<!-- Besked i starten: forsvinder, så snart man ruller -->
+<div class="scroll-hint" id="scroll-hint" aria-hidden="true">
+  <span class="hint-mouse"><i class="mouse"></i>Rul ned med musehjulet</span>
+  <span class="hint-touch"><i class="swipe"></i>Swipe op for at se mere</span>
+</div>
+
 <!-- Vises kun for dem, der har bedt deres system om mindre bevægelse, og i den rolige udgave -->
 <a class="motion-toggle" id="motion-toggle" href="?motion=0" hidden>Vis uden animationer</a>
 
@@ -169,7 +175,6 @@ else document.documentElement.classList.add("reduced");
       <p class="stage-hint">Træk for at dreje. Slå fagmodellerne til og fra.</p>
     </div>
   </div>
-  <div class="scroll-cue" aria-hidden="true" data-intro><span>Scroll</span><i></i></div>
 </section>
 
 <!-- ============ 2 · DERFOR ============ -->

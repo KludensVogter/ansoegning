@@ -74,6 +74,25 @@
     }
   });
 
+  /* Besked i starten om at rulle ned. Forsvinder for altid, så snart man ruller. */
+  safe('rul-ned', () => {
+    const hint = $('#scroll-hint');
+    if (!hint || reduced) return;            /* den rolige udgave er en almindelig side */
+    let done = false;
+    const hide = () => {
+      if (done) return;
+      done = true;
+      hint.classList.remove('is-on');
+      root.classList.remove('hint-on');
+    };
+    setTimeout(() => {
+      if (done || window.scrollY > 40) return;
+      hint.classList.add('is-on');
+      root.classList.add('hint-on');
+    }, animate ? 1400 : 0);
+    window.addEventListener('scroll', () => { if (window.scrollY > 40) hide(); }, { passive: true });
+  });
+
   /* Billeder, der kun vises, hvis stien er udfyldt og filen findes */
   const probe = (src) => new Promise((res) => {
     if (!src) return res(false);
