@@ -26,7 +26,9 @@
     ['4dbbd58', 'Udgivelse: link til repoet og nyt delingsbillede'],
     ['470742c', 'Beslutningslog: siden er udgivet'],
     ['37ebbc2', 'Animationer er standard for alle, rolig udgave kun efter eget valg'],
-    ['b2334f3', '3D-hus: rem og spær i Konstruktion, taget i Arkitekt, fagmodellen Tag fjernet']
+    ['b2334f3', '3D-hus: rem og spær i Konstruktion, taget i Arkitekt, fagmodellen Tag fjernet'],
+    ['0320753', 'NTI-udgave på eget link og rettelse af kort på lave telefoner'],
+    ['31d10c5', 'Tydelig besked i starten om at rulle ned eller swipe']
   ];
 
   const $ = (s, r = document) => r.querySelector(s);
