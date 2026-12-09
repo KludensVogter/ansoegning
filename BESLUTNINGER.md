@@ -18,6 +18,22 @@ Valg, der afviger fra eller præciserer `BRIEF.md`. Én linje begrundelse pr. va
 - **3D-huset er et parcelhus i ét plan med tre fagmodeller.** Det er bygget om i en separat session og godkendt af Joel. Konstruktion: stribefundament, sokkel, terrændæk, rem og gitterspær. Arkitekt: hulmur med vinduer og døre, skillevægge og hele taget (lægter, tagsten, rygning, tagrender og gavle) i sandfarve. MEP: ventilation. Fagmodellen "Tag" og dens knap er fjernet, fordi spær er konstruktion og tagdækning er arkitekt. Briefens beskrivelse af huset gælder ikke længere.
 - **`Start siden.bat` starter siden lokalt.** Den åbner siden med `?motion=1`, så animationerne kører.
 
+## NTI-udgaven (december 2026)
+
+Til stillingen som bygningskonstruktør til BIM-rådgivning og salg hos NTI, ansøgningsfrist 11. december 2026.
+
+- **Eget link: `/ansoegning/nti/`.** Hovedlinket forbliver generelt. NTI-siden er en kopi af `index.html` i mappen `nti/` med tilpassede tekster, og den deler stylesheet, scripts, 3D-hus og billeder med hovedsiden.
+- **Vinkel: teknisk rådgiver mod kunden.** Fagligheden står forrest. Siden påstår ingen salgserfaring.
+- **"Derfor søger jeg"** har overskriften "Jeg vil hjælpe andre med at arbejde smartere digitalt." (Claudes forslag, ikke godkendt af Joel endnu). Fanerne følger NTI's arbejdsgang: forstå kunden, finde problemet, bygge løsningen, få den taget i brug.
+- **Fire kort under "Bidrag"**, som NTI's områder, valgt af Joel: BIM og Revit, AI og automatisering, 3D-scanning og Scan-to-BIM, implementering og undervisning.
+- **Ingen NTI-logo eller NTI-farver.** Firmanavnet står kun i teksten.
+- **Intet om kørekort, bil eller kontor.** Det hører til den skrevne ansøgning.
+
+Nye fakta, oplyst af Joel til NTI-udgaven:
+- MCP til Revit bruges til manuelt arbejde: tekst ændret i bulk (fx view-navne), family-typer oprettet og templates ryddet op. Også som hjælp til mere komplekse parametriske families, fx vinduer med faste felter og dreje-kip-felter.
+- Meget kontakt med bygherrer, både direkte og som bygherrerådgiver på byggemøder. Joel arbejder deres ønsker ind og prøver altid at forstå præcis, hvad kunden mener.
+- AutoCAD: læser og retter DWG-filer udefra, men producerer ikke i det.
+
 ## Egne valg undervejs
 
 - **Briefens grænser for tekstmængde er lempet.** Joel bad om mere tekst bag knapperne. Der er stadig ingen tekstbid over tre sætninger, og ingen nye fakta.
@@ -57,6 +73,11 @@ Valg, der afviger fra eller præciserer `BRIEF.md`. Én linje begrundelse pr. va
 
 **Runde 5 (kopier af apperne)**
 - Efter en ny keynote kunne toppen af træet ikke nås igen. Træet kan nu rulle.
+
+**Runde 6 (NTI-udgaven)**
+- Lukkede kort under "Bidrag" viste ingen titel på lave telefoner, også på hovedsiden. Titlen må nu ikke krympe.
+- Med fire kort var der for lidt plads til det åbne kort på mobil. Kortene har fået mere højde.
+- På lave computerskærme ramte det åbne korts sidste linje luk-krydset. Indledningen skjules dér.
 
 ## Kontrol
 

@@ -441,6 +441,8 @@ p + p { margin-top: 16px; }
   container-type: inline-size; margin-top: clamp(20px, 4vh, 40px);
   display: flex; flex-direction: column; gap: 10px; height: min(calc(100svh - 250px), 480px);
 }
+/* fire kort: lidt mere højde, så det åbne kort stadig har plads til sine punkter */
+.xcards-4 { height: min(calc(100svh - 220px), 520px); }
 .xcard {
   position: relative; flex: 0 0 52px; min-height: 0; overflow: hidden;
   display: flex; flex-direction: column; padding: 14px 20px;
@@ -452,7 +454,7 @@ p + p { margin-top: 16px; }
 .xcard-btn:focus-visible { outline: none; }
 .card-num { display: none; font: 600 0.75rem/1 var(--body); letter-spacing: 0.18em; color: var(--green-ink); transition: color var(--t-reveal) var(--ease); }
 .xcard.is-active .card-num { color: var(--green-soft); }
-.xcard-title { font: 700 1.0625rem/1.25 var(--display); letter-spacing: -0.01em; width: calc(100cqw - 84px); hyphens: manual; }
+.xcard-title { flex: none; font: 700 1.0625rem/1.25 var(--display); letter-spacing: -0.01em; width: calc(100cqw - 84px); hyphens: manual; }
 .xcard:not(.is-active) .xcard-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .xcard-btn { text-align: left; font: inherit; letter-spacing: inherit; }
 .xcard-btn::after { content: ""; position: absolute; inset: 0; z-index: 2; }
@@ -487,6 +489,13 @@ p + p { margin-top: 16px; }
   .xcard-detail { width: calc((100cqw - 176px) * 2.4 / 4.4); margin-top: 20px; }
   .card-teaser, .xcard-detail li { font-size: 1rem; }
   .xcard-plus { right: 24px; top: auto; bottom: 24px; }
+  /* fire kort i stedet for tre: tre mellemrum og fire kort med 2 × 24 px luft */
+  .xcards-4 .xcard-title { font-size: clamp(1.0625rem, 1.35vw, 1.3125rem); width: calc((100cqw - 240px) / 5.4); }
+  .xcards-4 .xcard-detail { width: calc((100cqw - 240px) * 2.4 / 5.4); }
+}
+/* lave computerskærme: det åbne kort mister sin indledning, så punkterne ikke rammer luk-krydset */
+@media (min-width: 1040px) and (max-height: 820px) {
+  .xcards-4 .card-teaser { display: none; }
 }
 
 /* ---------- 5–6 · Værktøjer ---------- */

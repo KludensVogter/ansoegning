@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Joel Jürgensen · Ansøgning til NTI</title>
+<meta name="description" content="Ansøgning til stillingen som bygningskonstruktør til BIM-rådgivning og salg hos NTI. En ansøgning bygget som webside med AI.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Joel Jürgensen · Ansøgning til NTI">
+<meta property="og:description" content="Bygningskonstruktør til BIM-rådgivning og salg. En ansøgning bygget som webside med AI.">
+<meta property="og:url" content="https://kludensvogter.github.io/ansoegning/nti/">
+<meta property="og:image" content="https://kludensvogter.github.io/ansoegning/og.png">
+<meta name="theme-color" content="#FAFAF7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234E7D3A'/%3E%3Cpath d='M8 17 16 9l8 8v7H8z' fill='none' stroke='%23FAFAF7' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+<script>
+/* ------------------------------------------------------------------
+   NTI-UDGAVEN af siden. Den deler stylesheet, scripts, 3D-hus og billeder
+   med hovedsiden i mappen ovenover. Kun teksterne her er tilpasset NTI.
+
+   INDSTILLINGER – kontaktoplysninger og billeder.
+   Siden er den samme til alle modtagere og nævner ikke en bestemt
+   virksomhed eller stilling.
+   ------------------------------------------------------------------ */
+const CONFIG = {
+  navn: "Joel Jürgensen",
+  email: "joeljurgensen@gmail.com",
+  telefon: "+45 51 21 56 41",
+  by: "Holstebro",
+  // Billeder: læg filen i mappen "Materiale", og skriv stien her. Tom = vises ikke.
+  foto: "../Materiale/Foto.png", // portrætfoto. Tom = en cirkel med "JJ"
+  skaermKNtool: "../Materiale/kntool.png",   // skærmbillede af den rigtige app. Tom = vises ikke
+  skaermRFAtool: "../Materiale/rfatool.png", // skærmbillede af den rigtige app. Tom = vises ikke
+  github: "https://github.com/KludensVogter/ansoegning"   // repoet med sidens kode
+};
+
+/* Den animerede udgave er standard for alle, også når styresystemet har
+   "reducér bevægelse" slået til (mange har det slået til uden at vide det).
+   Den rolige udgave vises kun, når man selv vælger den: med ?motion=0 i linket
+   eller via linket "Vis uden animationer" nederst på siden. */
+const PREFERS_REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const REDUCED_MOTION = /[?&]motion=0(&|$)/.test(location.search);
+if (!REDUCED_MOTION) document.documentElement.classList.add("anim");
+else document.documentElement.classList.add("reduced");
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script defer src="../demos.js"></script>
+<script defer src="../main.js"></script>
+</head>
+
+<body>
+<a class="skip" href="#indhold">Spring til indhold</a>
+
+<!-- ============ TOPBJÆLKE ============ -->
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">
+      <span class="brand-name" data-cfg="navn">Joel Jürgensen</span>
+      <span class="badge">Lavet med AI</span>
+    </a>
+    <nav class="nav" aria-label="Sektioner">
+      <a href="#derfor">Derfor</a>
+      <a href="#erfaring">Erfaring</a>
+      <a href="#bidrag">Bidrag</a>
+      <a href="#vaerktoejer">Værktøjer</a>
+      <a href="#kompetencer">Kompetencer</a>
+      <a href="#saadan">Om siden</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Åbn menu">
+      <span></span><span></span>
+    </button>
+  </div>
+  <div class="progress" aria-hidden="true"><div class="progress-bar" id="progress"></div></div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <nav class="menu-nav" aria-label="Menu">
+    <a href="#derfor" style="--i:0">Derfor</a>
+    <a href="#erfaring" style="--i:1">Erfaring</a>
+    <a href="#bidrag" style="--i:2">Bidrag</a>
+    <a href="#vaerktoejer" style="--i:3">Værktøjer</a>
+    <a href="#kompetencer" style="--i:4">Kompetencer</a>
+    <a href="#saadan" style="--i:5">Om siden</a>
+    <a href="#kontakt" style="--i:6">Kontakt</a>
+  </nav>
+  <p class="menu-foot" style="--i:7"><span data-cfg="by">Holstebro</span> · Lavet med AI</p>
+</div>
+
+<!-- Viser, hvilket fokuspunkt man står ved -->
+<div class="counter" id="counter" aria-hidden="true"><b>01</b><span>/ 09</span><em>Start</em></div>
+
+<!-- Vises kun for dem, der har bedt deres system om mindre bevægelse, og i den rolige udgave -->
+<a class="motion-toggle" id="motion-toggle" href="?motion=0" hidden>Vis uden animationer</a>
+
+<main id="indhold">
+
+<!-- ============ 1 · HERO ============ -->
+<section class="scene hero" id="top" data-scene data-title="Start">
+  <div class="scene-inner container hero-grid">
+    <div class="hero-text">
+      <div class="hero-id" data-intro>
+        <div class="avatar" id="avatar"><span aria-hidden="true">JJ</span></div>
+        <p class="label" id="hero-label">Ansøgning til NTI</p>
+      </div>
+      <h1 class="hero-title">
+        <span class="line"><span>Problemløser med blik</span></span>
+        <span class="line"><span>for digitalt byggeri</span></span>
+      </h1>
+      <p class="hero-sub" data-intro>Bygningskonstruktør med håndværksmæssig erfaring</p>
+      <p class="lede" data-intro>Jeg er en computernørd med byggefaglig viden. Som tømrer og bygningskonstruktør kender jeg byggeriet både fra byggepladsen og fra projekteringen.</p>
+      <div class="btn-row" data-intro>
+        <a class="btn btn-primary" href="#kontakt"><span>Kontakt mig</span></a>
+        <a class="btn btn-ghost" href="#derfor"><span>Læs ansøgningen</span></a>
+      </div>
+    </div>
+
+    <div class="hero-model" data-intro>
+      <div class="stage" id="stage">
+        <!-- Vises kun, hvis WebGL ikke virker -->
+        <svg class="house-svg" id="house-svg" viewBox="0 0 400 360" role="img" aria-label="Tegning af et parcelhus opdelt i fagmodeller">
+          <g class="svg-grid" stroke="#D5DBCF" stroke-width="1">
+            <path d="M20 300H380M40 314H360M60 328H340"/>
+          </g>
+          <g data-layer="konstruktion" class="svg-part p-fund">
+            <rect x="62" y="270" width="276" height="12" fill="#9AA19A"/>
+            <rect x="62" y="282" width="26" height="30" fill="#868D86"/>
+            <rect x="312" y="282" width="26" height="30" fill="#868D86"/>
+          </g>
+          <g data-layer="arkitekt" class="svg-part p-wall">
+            <rect x="66" y="184" width="268" height="86" fill="#F0EBE1" stroke="#C9C2B2" stroke-width="2"/>
+            <rect x="96" y="206" width="34" height="64" fill="#D8D0BF"/>
+            <rect x="160" y="206" width="70" height="38" fill="#C7D8DA"/>
+            <rect x="258" y="206" width="48" height="38" fill="#C7D8DA"/>
+          </g>
+          <g data-layer="konstruktion" class="svg-part p-truss" fill="none" stroke="#9AA19A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M70 184H330M70 184 200 110 330 184M200 110V184M135 184 167 147M265 184 233 147"/>
+          </g>
+          <g data-layer="arkitekt" class="svg-part p-roof">
+            <path d="M66 184 200 106 334 184Z" fill="#E9E2D0" stroke="#C9C2B2" stroke-width="2"/>
+            <path d="M44 190 200 98 356 190" fill="none" stroke="#B5A483" stroke-width="12" stroke-linejoin="miter"/>
+          </g>
+          <g data-layer="mep" class="svg-part p-mep" fill="none" stroke="#E08A2E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M118 170H282M236 170V96"/>
+            <rect x="228" y="84" width="16" height="12" fill="#E08A2E" stroke="none"/>
+          </g>
+        </svg>
+        <div class="house-label" id="house-label" aria-hidden="true"></div>
+      </div>
+      <div class="layers" role="group" aria-label="Lag i modellen">
+        <button class="layer" type="button" data-layer="konstruktion" aria-pressed="true"><i style="--c:#9AA19A"></i>Konstruktion</button>
+        <button class="layer" type="button" data-layer="arkitekt" aria-pressed="true"><i style="--c:#E4DCCB"></i>Arkitekt</button>
+        <button class="layer" type="button" data-layer="mep" aria-pressed="true"><i style="--c:#E08A2E"></i>MEP</button>        <button class="layer layer-explode" type="button" id="explode" aria-pressed="false">Adskil</button>
+      </div>
+      <p class="stage-hint">Træk for at dreje. Slå fagmodellerne til og fra.</p>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true" data-intro><span>Scroll</span><i></i></div>
+</section>
+
+<!-- ============ 2 · DERFOR ============ -->
+<section class="scene" id="derfor" data-scene data-title="Derfor">
+  <div class="scene-inner container">
+    <p class="label" data-in style="--i:0">Derfor søger jeg</p>
+    <h2 class="statement" id="statement">Jeg vil hjælpe andre med at arbejde smartere digitalt.</h2>
+    <p class="lede measure" data-in style="--i:2">Jeg søger stillingen som bygningskonstruktør til BIM-rådgivning og salg hos NTI. Jeg motiveres af at forbedre digitale arbejdsgange, både for at spare tid og for at sikre sammenhæng i projektet.</p>
+
+    <div class="tabs tabs-wide" data-tabs data-in style="--i:3">
+      <p class="tabs-hint">Fra behov til løsning</p>
+      <div class="tab-list" role="tablist" aria-label="Fra behov til løsning">
+        <button class="tab" type="button" role="tab" aria-selected="true">Forstå kunden</button>
+        <button class="tab" type="button" role="tab" aria-selected="false">Finde problemet</button>
+        <button class="tab" type="button" role="tab" aria-selected="false">Bygge løsningen</button>
+        <button class="tab" type="button" role="tab" aria-selected="false">Få den taget i brug</button>
+      </div>
+      <div class="tab-panels">
+        <p class="tab-panel is-active" role="tabpanel">Jeg har meget kontakt med bygherrer, både direkte og som bygherrerådgiver på byggemøder, og jeg arbejder deres ønsker ind i projektet. Jeg prøver altid at forstå præcis, hvad kunden mener, og at sætte mig i deres sted.</p>
+        <p class="tab-panel" role="tabpanel">Jeg projekterer i Revit hver dag, så jeg kender de tunge, manuelle arbejdsgange indefra. Det er ofte dér, den største gevinst ligger.</p>
+        <p class="tab-panel" role="tabpanel">Når en arbejdsgang er tung, udvikler jeg et værktøj til den. Jeg har bygget KNtool og RFAtool med Claude Code og bruger MCP til Revit til en del af det manuelle arbejde.</p>
+        <p class="tab-panel" role="tabpanel">En løsning skaber først værdi, når den bliver brugt. I dag bruger både jeg og mine kolleger KNtool og RFAtool. På VIA var jeg mentor for medstuderende.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 · ERFARING (fem stop) ============ -->
+<section class="scene timeline" id="erfaring" data-scene data-steps="5" data-title="Erfaring">
+  <div class="scene-inner">
+    <div class="container tl-head">
+      <p class="label" data-in style="--i:0">Erfaring</p>
+      <h2 class="h2" data-mask><span>Fra byggeplads til BIM-model</span></h2>
+    </div>
+    <div class="tl-viewport">
+      <div class="tl-track" id="tl-track">
+        <div class="tl-rail" aria-hidden="true"><div class="tl-line" id="tl-line"></div></div>
+        <ol class="tl-list">
+          <li class="tl-station">
+            <button class="tl-jump" type="button" aria-label="Gå til Tømrerlærling, 2016 til 2019"></button>
+            <svg class="tl-icon" viewBox="0 0 48 48" aria-hidden="true">
+              <path pathLength="1" d="M9 39 27 21"/>
+              <path pathLength="1" d="M22 14 30 6 42 18 34 26Z"/>
+            </svg>
+            <p class="tl-years">2016 – 2019</p>
+            <h3 class="tl-role">Tømrerlærling</h3>
+            <div class="tl-more">
+              <p class="tl-place">Byggefirmaet Halkjær og Nr. Felding Tømrer og Snedker</p>
+              <p class="tl-text">Arkitekttegnede huse fra start til slut. Nybyggeri og renovering. Svendebrev i 2019.</p>
+            </div>
+          </li>
+          <li class="tl-station">
+            <button class="tl-jump" type="button" aria-label="Gå til Tømrersvend, 2019 til 2020"></button>
+            <svg class="tl-icon" viewBox="0 0 48 48" aria-hidden="true">
+              <path pathLength="1" d="M6 41H42"/>
+              <path pathLength="1" d="M11 41V11H27V41"/>
+              <path pathLength="1" d="M27 21H37V41"/>
+              <path pathLength="1" d="M16 18H22M16 25H22M16 32H22"/>
+            </svg>
+            <p class="tl-years">2019 – 2020</p>
+            <h3 class="tl-role">Tømrersvend</h3>
+            <div class="tl-more">
+              <p class="tl-place">Lund og Refsgaard</p>
+              <p class="tl-text">Større byggerier som uddannelsesinstitutioner og hoteller.</p>
+            </div>
+          </li>
+          <li class="tl-station">
+            <button class="tl-jump" type="button" aria-label="Gå til Bygningskonstruktøruddannelsen, 2020 til 2024"></button>
+            <svg class="tl-icon" viewBox="0 0 48 48" aria-hidden="true">
+              <path pathLength="1" d="M9 7H39V41H9Z"/>
+              <path pathLength="1" d="M15 14H33V27H15Z"/>
+              <path pathLength="1" d="M24 14V27M15 34H27"/>
+            </svg>
+            <p class="tl-years">2020 – 2024</p>
+            <h3 class="tl-role">Bygningskonstruktør&shy;uddannelsen</h3>
+            <div class="tl-more">
+              <p class="tl-place">VIA University College</p>
+              <p class="tl-text">Valgfag inden for BIM og digitalisering, bl.a. Dynamo til automatisk oprettelse af sheets og views. Mentor for medstuderende.</p>
+            </div>
+          </li>
+          <li class="tl-station">
+            <button class="tl-jump" type="button" aria-label="Gå til Studiejob hos 3P Technology, 2022 til 2024"></button>
+            <svg class="tl-icon" viewBox="0 0 48 48" aria-hidden="true">
+              <path pathLength="1" d="M16 8H30V21H16Z"/>
+              <path pathLength="1" d="M23 21V29M23 29 13 42M23 29 33 42M23 29V42"/>
+              <path pathLength="1" d="M34 10 41 7M34 14.5H42M34 19 41 22"/>
+            </svg>
+            <p class="tl-years">2022 – 2024</p>
+            <h3 class="tl-role">Studiejob, deltid</h3>
+            <div class="tl-more">
+              <p class="tl-place">3P Technology</p>
+              <p class="tl-text">Flowdiagrammer til programmører, der udviklede software til de danske brandregler. 3D-scanning med Matterport, bl.a. hele Holbæk Sportsby.</p>
+            </div>
+          </li>
+          <li class="tl-station">
+            <button class="tl-jump" type="button" aria-label="Gå til Bygningskonstruktør hos Arkitec, 2024 til nu"></button>
+            <svg class="tl-icon" viewBox="0 0 48 48" aria-hidden="true">
+              <path pathLength="1" d="M24 5 40 14V33L24 43 8 33V14Z"/>
+              <path pathLength="1" d="M8 14 24 24 40 14"/>
+              <path pathLength="1" d="M24 24V43"/>
+            </svg>
+            <p class="tl-years">2024 – nu</p>
+            <h3 class="tl-role">Bygningskonstruktør</h3>
+            <div class="tl-more">
+              <p class="tl-place">Arkitec as · praktik samme sted i 2023</p>
+              <p class="tl-text">Projektering og projektledelse af byggesager, fra byggeansøgning og udbud til færdigmelding. Tæt kontakt med bygherrer, også som bygherrerådgiver på byggemøder.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 · BIDRAG ============ -->
+<section class="scene" id="bidrag" data-scene data-title="Bidrag">
+  <div class="scene-inner container">
+    <p class="label" data-in style="--i:0">Bidrag</p>
+    <h2 class="h2" data-mask><span>Det kan jeg bidrage med</span></h2>
+    <ul class="xcards xcards-4" id="xcards" data-in style="--i:2">
+      <li class="xcard is-active">
+        <div class="card-glow" aria-hidden="true"></div>
+        <p class="card-num">01</p>
+        <h3 class="xcard-title"><button class="xcard-btn" type="button" aria-expanded="true" aria-controls="xc-1">BIM og Revit</button></h3>
+        <div class="xcard-detail" id="xc-1">
+          <p class="card-teaser">Revit er mit daglige værktøj, fra byggeansøgning til færdigmelding.</p>
+          <ul>
+            <li>Daglig projektering i Revit og projektledelse af byggesager.</li>
+            <li>Koordinering af fagmodeller, fx spærleverandørens model med arkitektmodellen.</li>
+            <li>Parametriske families, mængdeudtræk og LCA-beregninger fra modellen.</li>
+          </ul>
+        </div>
+        <span class="xcard-plus plus" aria-hidden="true"></span>
+      </li>
+      <li class="xcard">
+        <div class="card-glow" aria-hidden="true"></div>
+        <p class="card-num">02</p>
+        <h3 class="xcard-title"><button class="xcard-btn" type="button" aria-expanded="false" aria-controls="xc-2">AI og automa&shy;tisering</button></h3>
+        <div class="xcard-detail" id="xc-2">
+          <p class="card-teaser">Jeg finder de tunge arbejdsgange og bygger en løsning.</p>
+          <ul>
+            <li>KNtool og RFAtool, mine egne værktøjer bygget med Claude Code.</li>
+            <li>MCP til Revit: views omdøbt i bulk, family-typer oprettet og templates ryddet op.</li>
+            <li>Hjælp til parametriske families, fx vinduer med faste felter og dreje-kip-felter.</li>
+          </ul>
+        </div>
+        <span class="xcard-plus plus" aria-hidden="true"></span>
+      </li>
+      <li class="xcard">
+        <div class="card-glow" aria-hidden="true"></div>
+        <p class="card-num">03</p>
+        <h3 class="xcard-title"><button class="xcard-btn" type="button" aria-expanded="false" aria-controls="xc-3">3D-scanning og Scan-to-BIM</button></h3>
+        <div class="xcard-detail" id="xc-3">
+          <p class="card-teaser">Eksisterende bygninger, registreret digitalt og tegnet op.</p>
+          <ul>
+            <li>Punktskyer til registrering og optegning af eksisterende bygninger.</li>
+            <li>3D-scanning af bygninger med Matterport.</li>
+            <li>Komplet scanning af Holbæk Sportsby.</li>
+          </ul>
+        </div>
+        <span class="xcard-plus plus" aria-hidden="true"></span>
+      </li>
+      <li class="xcard">
+        <div class="card-glow" aria-hidden="true"></div>
+        <p class="card-num">04</p>
+        <h3 class="xcard-title"><button class="xcard-btn" type="button" aria-expanded="false" aria-controls="xc-4">Implemen&shy;tering og under&shy;visning</button></h3>
+        <div class="xcard-detail" id="xc-4">
+          <p class="card-teaser">En løsning skal bruges, før den skaber værdi.</p>
+          <ul>
+            <li>Mine kolleger bruger KNtool og RFAtool.</li>
+            <li>Mentor for medstuderende på VIA.</li>
+            <li>ACC som fælles projektplatform på ét projekt.</li>
+          </ul>
+        </div>
+        <span class="xcard-plus plus" aria-hidden="true"></span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 5 · RFATOOL ============ -->
+<section class="scene" id="vaerktoejer" data-scene data-tone="panel" data-title="RFAtool">
+  <div class="scene-inner container tool sheet-host">
+    <div class="tool-text sheet-main">
+      <p class="label" data-in style="--i:0">Fra problem til løsning · 1 af 2</p>
+      <h2 class="h2 tool-name" data-mask><span>RFAtool</span></h2>
+      <p class="tool-intro" data-in style="--i:2">Når en arbejdsgang er tung, udvikler jeg et værktøj til den. Jeg bygger dem i fritiden med Claude Code, og i dag bruger både jeg og mine kolleger dem.</p>
+      <div class="tabs" data-tabs data-in style="--i:3">
+        <div class="tab-list" role="tablist" aria-label="RFAtool">
+          <button class="tab" type="button" role="tab" aria-selected="true">Problemet</button>
+          <button class="tab" type="button" role="tab" aria-selected="false">Løsningen</button>
+        </div>
+        <div class="tab-panels">
+          <p class="tab-panel is-active" role="tabpanel">Revit-families ligger i mapper, og man skal vide, hvor man skal lede.</p>
+          <p class="tab-panel" role="tabpanel">RFAtool indekserer families i den eksisterende mappestruktur og gør dem søgbare. Man kan filtrere på kategori og producent og se en forhåndsvisning af hver family.</p>
+        </div>
+      </div>
+      <div class="tool-actions" data-in style="--i:4">
+        <button class="btn btn-primary sheet-open" type="button"><span>Prøv demoen</span></button>
+        <button class="shot" type="button" id="shot-rfatool" hidden><img alt="Skærmbillede af RFAtool" loading="lazy"><span class="shot-cap">Se den rigtige app</span></button>
+      </div>
+    </div>
+    <div class="demo sheet" id="demo-rfa" data-in style="--i:2">
+      <div class="app-titlebar">
+        <i class="app-logo app-logo-rfa" aria-hidden="true"></i><span class="app-name">RFAtool</span>
+        <span class="badge">Kopi · eksempeldata</span>
+        <span class="app-winctl" aria-hidden="true"><i></i><i></i><i></i></span>
+        <button class="sheet-close" type="button" aria-label="Luk demoen"><span class="plus is-x"></span></button>
+      </div>
+      <div class="app-menubar" aria-hidden="true"><span>Filer</span><span>Vis</span></div>
+      <div class="app" id="app-rfa"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6 · KNTOOL ============ -->
+<section class="scene" id="kntool" data-scene data-tone="panel" data-title="KNtool">
+  <div class="scene-inner container tool tool-flip sheet-host">
+    <div class="tool-text sheet-main">
+      <p class="label" data-in style="--i:0">Fra problem til løsning · 2 af 2</p>
+      <h2 class="h2 tool-name" data-mask><span>KNtool</span></h2>
+      <div class="tabs" data-tabs data-in style="--i:2">
+        <div class="tab-list" role="tablist" aria-label="KNtool">
+          <button class="tab" type="button" role="tab" aria-selected="true">Problemet</button>
+          <button class="tab" type="button" role="tab" aria-selected="false">Løsningen</button>
+        </div>
+        <div class="tab-panels">
+          <p class="tab-panel is-active" role="tabpanel">Det er tungt at oprette og vedligeholde keynotes i Revit.</p>
+          <p class="tab-panel" role="tabpanel">KNtool er en brugerflade, der gør begge dele lettere. Keynotes samles pr. projekt, kan søges frem og eksporteres til Revits keynote-fil. Der hører også et bibliotek med.</p>
+        </div>
+      </div>
+      <div class="tool-actions" data-in style="--i:3">
+        <button class="btn btn-primary sheet-open" type="button"><span>Prøv demoen</span></button>
+        <button class="shot" type="button" id="shot-kntool" hidden><img alt="Skærmbillede af KNtool" loading="lazy"><span class="shot-cap">Se den rigtige app</span></button>
+      </div>
+    </div>
+    <div class="demo sheet" id="demo-kn" data-in style="--i:2">
+      <div class="app-titlebar">
+        <i class="app-logo app-logo-kn" aria-hidden="true"></i><span class="app-name">KNtool</span>
+        <span class="badge">Kopi · eksempeldata</span>
+        <span class="app-winctl" aria-hidden="true"><i></i><i></i><i></i></span>
+        <button class="sheet-close" type="button" aria-label="Luk demoen"><span class="plus is-x"></span></button>
+      </div>
+      <div class="app-menubar" aria-hidden="true"><span>Fil</span><span>Redigér</span><span>Vis</span><span>Hjælp</span></div>
+      <div class="app" id="app-kn"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7 · KOMPETENCER ============ -->
+<section class="scene" id="kompetencer" data-scene data-title="Kompetencer">
+  <div class="scene-inner container">
+    <p class="label" data-in style="--i:0">Kompetencer</p>
+    <h2 class="h2" data-mask><span>Værktøjskassen</span></h2>
+
+    <div class="filters" role="group" aria-label="Filtrér software" data-in style="--i:2">
+      <button class="filter" type="button" data-filter="alle" aria-pressed="true">Alle</button>
+      <button class="filter" type="button" data-filter="projektering" aria-pressed="false">Projektering</button>
+      <button class="filter" type="button" data-filter="lca" aria-pressed="false">LCA</button>
+      <button class="filter" type="button" data-filter="3d" aria-pressed="false">3D og scanning</button>
+      <button class="filter" type="button" data-filter="ai" aria-pressed="false">AI</button>
+    </div>
+
+    <ul class="tags" id="tags" data-in style="--i:3">
+      <li class="tag" data-cat="projektering" tabindex="0"><b>Revit</b><span class="visually-hidden">Avanceret niveau. Jeg projekterer i Revit hver dag, udvikler parametriske families og bruger modellen til modelhåndtering og dataudtræk.</span></li>
+      <li class="tag" data-cat="projektering" tabindex="0"><b>Dynamo</b><span class="visually-hidden">Grundlæggende niveau fra et valgfag på VIA. Der brugte jeg Dynamo til automatisk at oprette og navngive sheets og sætte views op.</span></li>
+      <li class="tag" data-cat="projektering" tabindex="0"><b>AutoCAD</b><span class="visually-hidden">Jeg læser og retter DWG-filer, jeg får udefra. Jeg producerer ikke selv tegninger i AutoCAD.</span></li>
+      <li class="tag" data-cat="projektering 3d" tabindex="0"><b>Autodesk Forma/ACC</b><span class="visually-hidden">Forma bruger jeg til terræn og omkringliggende bygninger i Revit-modellen. ACC har jeg brugt som projektplatform på ét projekt.</span></li>
+      <li class="tag" data-cat="lca" tabindex="0"><b>RealtimeLCA</b><span class="visually-hidden">Et af de programmer, jeg bruger til LCA-beregninger. Jeg er ansvarlig for beregningerne i mit nuværende job.</span></li>
+      <li class="tag" data-cat="lca" tabindex="0"><b>LCAbyg</b><span class="visually-hidden">Fulde LCA-beregninger, fra projektering til færdigmelding.</span></li>
+      <li class="tag" data-cat="lca" tabindex="0"><b>LCCbyg</b><span class="visually-hidden">Hører til de beregninger, jeg er ansvarlig for. Jeg har også taget kurset LCA og bæredygtighed hos Grønne kompetencer.</span></li>
+      <li class="tag" data-cat="3d" tabindex="0"><b>Matterport</b><span class="visually-hidden">3D-scanning af bygninger hos 3P Technology, bl.a. en komplet scanning af Holbæk Sportsby.</span></li>
+      <li class="tag" data-cat="3d" tabindex="0"><b>Blender</b><span class="visually-hidden">Under uddannelsen lavede jeg en regnsimulering i Blender for at analysere tagrender med stort fald.</span></li>
+      <li class="tag" data-cat="3d" tabindex="0"><b>Fusion 360</b><span class="visually-hidden">Her tegner jeg funktionelle 3D-print i fritiden.</span></li>
+      <li class="tag" data-cat="ai" tabindex="0"><b>MCP til Revit</b><span class="visually-hidden">Til manuelt arbejde i Revit: tekst ændret i bulk, fx view-navne, family-typer oprettet og templates ryddet op. Også som hjælp til mere komplekse parametriske families.</span></li>
+      <li class="tag" data-cat="ai" tabindex="0"><b>Claude Code</b><span class="visually-hidden">Med Claude Code udvikler jeg mine egne værktøjer, fx KNtool og RFAtool. Det foregår i mange runder med test og nye instrukser.</span></li>
+      <li class="tag-pop" id="tag-pop" aria-hidden="true"><b></b><p></p></li>
+    </ul>
+    <p class="tags-hint" data-in style="--i:4">Peg på et værktøj for at se, hvordan jeg bruger det.</p>
+
+    <div class="tabs tabs-wide" data-tabs data-in style="--i:5">
+      <div class="tab-list" role="tablist" aria-label="Mere om mig">
+        <button class="tab" type="button" role="tab" aria-selected="true">Kurser</button>
+        <button class="tab" type="button" role="tab" aria-selected="false">Sprog</button>
+        <button class="tab" type="button" role="tab" aria-selected="false">Fritid</button>
+      </div>
+      <div class="tab-panels">
+        <p class="tab-panel is-active" role="tabpanel">Revit Koter og Koordinator hos NTI. LCA og bæredygtighed hos Grønne kompetencer.</p>
+        <p class="tab-panel" role="tabpanel">Dansk er mit modersmål. Engelsk: stærkt skriftligt og sikkert mundtligt.</p>
+        <p class="tab-panel" role="tabpanel">3D-print, udvikling af værktøjer og computerspil, guitar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8 · SÅDAN ER SIDEN LAVET ============ -->
+<section class="scene" id="saadan" data-scene data-tone="panel" data-title="Om siden">
+  <div class="scene-inner container made sheet-host">
+    <div class="made-text sheet-main">
+      <p class="label" data-in style="--i:0">Sådan er siden lavet</p>
+      <h2 class="h2" data-mask><span>Udviklet i mange runder</span></h2>
+      <p class="lede" data-in style="--i:2">Jeg har udviklet siden med Claude Code. Det er en iterativ proces med mange runder af test og rettelser.</p>
+      <p class="made-note" data-in style="--i:3">Samme arbejdsmetode bruger jeg, når jeg udvikler mine Revit-værktøjer.</p>
+      <div class="tool-actions" data-in style="--i:4">
+        <button class="btn btn-primary sheet-open" type="button"><span>Se git-historikken</span></button>
+      </div>
+      <p data-in style="--i:4" id="github-wrap" hidden><a class="link" id="github-link" href="#" rel="noopener">Se koden på GitHub</a></p>
+    </div>
+    <div class="made-side sheet" id="term-wrap" data-in style="--i:2">
+      <div class="term-head">
+        <p class="term-cap">Sidens git-historik</p>
+        <button class="sheet-close" type="button" aria-label="Luk historikken"><span class="plus is-x"></span></button>
+      </div>
+      <div class="term" id="term" role="img" aria-label="Terminalvindue, der viser sidens git-historik">
+        <div class="term-bar"><i></i><i></i><i></i><span>ansoegning · git</span></div>
+        <div class="term-body" id="term-body" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9 · KONTAKT ============ -->
+<section class="scene contact" id="kontakt" data-scene data-title="Kontakt">
+  <div class="scene-inner container">
+    <p class="label" data-in style="--i:0">Kontakt</p>
+    <h2 class="h1" data-mask><span>Lad os tage en snak</span></h2>
+    <p class="lede measure" data-in style="--i:2">Ring eller skriv, så fortæller jeg gerne mere.</p>
+    <div class="btn-row contact-btns" data-in style="--i:3">
+      <a class="btn btn-primary magnetic" id="mail-btn" href="mailto:joeljurgensen@gmail.com"><span data-cfg="email">joeljurgensen@gmail.com</span></a>
+      <a class="btn btn-ghost magnetic" id="tel-btn" href="tel:+4551215641"><span data-cfg="telefon">+45 51 21 56 41</span></a>
+      <button class="btn btn-ghost magnetic" id="copy-btn" type="button"><span id="copy-text">Kopiér e-mail</span></button>
+    </div>
+    <p class="visually-hidden" id="copy-status" role="status" aria-live="polite"></p>
+    <p class="contact-city" data-in style="--i:4"><span data-cfg="by">Holstebro</span> · Lavet med AI ud fra min egen brief</p>
+  </div>
+</section>
+
+<div id="spacer" aria-hidden="true"></div>
+</main>
+
+<!-- Lightbox til skærmbilleder -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Skærmbillede">
+  <button class="lightbox-close" type="button" aria-label="Luk">Luk</button>
+  <img alt="">
+</div>
+
+</body>
+</html>
