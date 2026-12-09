@@ -30,7 +30,8 @@
     ['0320753', 'NTI-udgave på eget link og rettelse af kort på lave telefoner'],
     ['31d10c5', 'Tydelig besked i starten om at rulle ned eller swipe'],
     ['5890dd6', 'Klar til besøgsstatistik med GoatCounter, når koden er udfyldt'],
-    ['e20d0ae', 'Besøgsstatistik med GoatCounter slået til']
+    ['e20d0ae', 'Besøgsstatistik med GoatCounter slået til'],
+    ['94d69c9', 'Statistik: tæl kun selve siden uden ?-delen af linket']
   ];
 
   const $ = (s, r = document) => r.querySelector(s);
