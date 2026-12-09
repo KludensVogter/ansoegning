@@ -78,6 +78,8 @@
     } catch (e) { /* privat vindue: ingen hukommelse, og det er i orden */ }
     const code = (CONFIG.goatcounter || '').trim();
     if (!/^[a-z0-9-]+$/i.test(code)) return;
+    /* tæl kun selve siden, uden ?-delen, så fx ?motion=0 og sporingskoder ikke bliver egne sider */
+    window.goatcounter = { path: () => location.pathname };
     const s = document.createElement('script');
     s.async = true;
     s.src = 'https://gc.zgo.at/count.js';
