@@ -64,6 +64,25 @@
     }
   });
 
+  /* Besøgsstatistik med GoatCounter: uden cookies og uden personoplysninger.
+     Indlæses kun, når CONFIG.goatcounter er udfyldt, og aldrig fra localhost.
+     Åbn siden én gang med ?mig i linket på hver af dine egne enheder, så tælles
+     dine egne besøg ikke med. ?mig=0 slår det fra igen. */
+  safe('statistik', () => {
+    const params = new URLSearchParams(location.search);
+    try {
+      if (params.get('mig') === '0') localStorage.removeItem('skipgc');
+      else if (params.has('mig')) localStorage.setItem('skipgc', 't');
+    } catch (e) { /* privat vindue: ingen hukommelse, og det er i orden */ }
+    const code = (CONFIG.goatcounter || '').trim();
+    if (!/^[a-z0-9-]+$/i.test(code)) return;
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://gc.zgo.at/count.js';
+    s.dataset.goatcounter = 'https://' + code + '.goatcounter.com/count';
+    document.body.append(s);
+  });
+
   /* Vej til den rolige udgave for dem, der har brug for den, og tilbage igen */
   safe('bevægelse', () => {
     const link = $('#motion-toggle');
