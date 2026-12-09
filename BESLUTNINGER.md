@@ -16,6 +16,7 @@ Valg, der afviger fra eller præciserer `BRIEF.md`. Én linje begrundelse pr. va
 - **Skærmbilleder af de rigtige apps er med.** I KNtool-billedet er kundenavne, adresse og filsti sløret direkte i billedfilen. Teksten bruger de funktioner, billederne viser, men ingen tal eller versionsnumre.
 - **Fusion 360 bruges til funktionelle 3D-print i fritiden.** Oplyst af Joel, står ikke i briefen.
 - **3D-huset er et parcelhus i ét plan med tre fagmodeller.** Det er bygget om i en separat session og godkendt af Joel. Konstruktion: stribefundament, sokkel, terrændæk, rem og gitterspær. Arkitekt: hulmur med vinduer og døre, skillevægge og hele taget (lægter, tagsten, rygning, tagrender og gavle) i sandfarve. MEP: ventilation. Fagmodellen "Tag" og dens knap er fjernet, fordi spær er konstruktion og tagdækning er arkitekt. Briefens beskrivelse af huset gælder ikke længere.
+- **Besøgsstatistik med GoatCounter.** Joel ville kunne se trafikken. GoatCounter bruger ingen cookies, så siden behøver intet cookiebanner, og den viser hovedsiden og NTI-siden hver for sig. Statistikken ligger på https://joel-ansoegning.goatcounter.com/ og kræver Joels login. Koden står i `CONFIG.goatcounter`. Besøg fra localhost tælles ikke, og `?mig` i linket slår tælling fra på den enhed (`?mig=0` slår den til igen). Det afviger fra briefens forbud mod analytics.
 - **`Start siden.bat` starter siden lokalt.** Den åbner siden med `?motion=1`, så animationerne kører.
 
 ## NTI-udgaven (december 2026)
