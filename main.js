@@ -9,31 +9,6 @@
 (() => {
   'use strict';
 
-  /* De rigtige commit-beskeder fra repoets git-historik (ældste først).
-     Opdateres med:  git log --reverse --format="%h|%s"                  */
-  const COMMITS = [
-    ['293eaa0', 'Opsætning: brief, sidestruktur, indhold og designsystem'],
-    ['1d96ff0', 'Interaktioner: menu, tidslinje, kort, filter, terminal og kontakt'],
-    ['cf01cad', 'Værktøjsdemoer og 3D-hus: fagmodeller, lagknapper og adskilt visning'],
-    ['589f2a7', 'Finpudsning: to runder designgennemgang, delingsbillede og beslutningslog'],
-    ['fdd7c42', 'Fokuspunkter: hvert afsnit fylder én skærm, zoomer i fokus ved scroll, detaljer bag knapper og hover'],
-    ['d67b60f', 'Skærmbilleder af de rigtige apps, nye tekster, infovinduer og fokuspunkt om arbejdsmetoden'],
-    ['11bf387', '3D-hus: parcelhus i ét plan med fundament, hulmur, gitterspær og ventilation'],
-    ['4e0cd53', 'Kopier af appernes brugerflade, neutral tekst om arbejdsmetoden og startfil'],
-    ['513af00', 'Hero: knappen fører nu til næste fokuspunkt i stedet for værktøjerne'],
-    ['72c3d92', 'Siden er ens til alle modtagere: felter til virksomhed og stilling fjernet'],
-    ['bdd96cd', 'Portrætfoto sat ind i første fokuspunkt'],
-    ['4dbbd58', 'Udgivelse: link til repoet og nyt delingsbillede'],
-    ['470742c', 'Beslutningslog: siden er udgivet'],
-    ['37ebbc2', 'Animationer er standard for alle, rolig udgave kun efter eget valg'],
-    ['b2334f3', '3D-hus: rem og spær i Konstruktion, taget i Arkitekt, fagmodellen Tag fjernet'],
-    ['0320753', 'NTI-udgave på eget link og rettelse af kort på lave telefoner'],
-    ['31d10c5', 'Tydelig besked i starten om at rulle ned eller swipe'],
-    ['5890dd6', 'Klar til besøgsstatistik med GoatCounter, når koden er udfyldt'],
-    ['e20d0ae', 'Besøgsstatistik med GoatCounter slået til'],
-    ['94d69c9', 'Statistik: tæl kun selve siden uden ?-delen af linket']
-  ];
-
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const root = document.documentElement;
@@ -61,10 +36,6 @@
     $('#mail-btn').href = 'mailto:' + CONFIG.email;
     $('#tel-btn').href = 'tel:' + CONFIG.telefon.replace(/[^\d+]/g, '');
 
-    if (CONFIG.github) {
-      $('#github-link').href = CONFIG.github;
-      $('#github-wrap').hidden = false;
-    }
   });
 
   /* Besøgsstatistik med GoatCounter: uden cookies og uden personoplysninger.
@@ -696,47 +667,7 @@
   });
 
   /* ---------------------------------------------------------------
-     10. Terminal: afspiller den rigtige git-historik
-     --------------------------------------------------------------- */
-  safe('terminal', () => {
-    const body = $('#term-body');
-    const SHOWN = 8;                                   /* de seneste runder, så listen kan være der */
-    const cmdText = 'git log --oneline --reverse -' + SHOWN;
-    const line = (cls) => { const d = document.createElement('div'); d.className = 'term-line ' + cls; return d; };
-    const span = (cls, text) => { const s = document.createElement('span'); s.className = cls; s.textContent = text; return s; };
-    const play = animate;
-
-    const cmd = line('term-cmd');
-    const cmdMsg = span('msg', play ? '' : cmdText);
-    cmd.append(span('prompt', '$'), cmdMsg);
-    body.append(cmd);
-    const rows = COMMITS.slice(-SHOWN).map(([hash, msg]) => {
-      const d = line(play ? 'is-wait' : '');
-      d.append(span('hash', hash), span('msg', msg));
-      body.append(d);
-      return d;
-    });
-    const end = line('term-cmd' + (play ? ' is-wait' : ''));
-    const caret = document.createElement('span');
-    caret.className = 'term-caret';
-    end.append(span('prompt', '$'), caret);
-    body.append(end);
-    $('#term').setAttribute('aria-label', 'Terminalvindue med sidens git-historik: ' + COMMITS.map((c) => c[1]).join('. '));
-
-    if (!play) return;
-    $('#term-wrap').addEventListener('demostart', () => {
-      let i = 0;
-      const type = () => {
-        cmdMsg.textContent = cmdText.slice(0, ++i);
-        if (i < cmdText.length) setTimeout(type, 38);
-        else gsap.to([...rows, end], { opacity: 1, duration: 0.2, ease: 'power3.out', stagger: 0.16, delay: 0.3 });
-      };
-      setTimeout(type, 100);
-    }, { once: true });
-  });
-
-  /* ---------------------------------------------------------------
-     11. Kontakt: kopiér e-mail + magnetiske knapper
+     10. Kontakt: kopiér e-mail + magnetiske knapper
      --------------------------------------------------------------- */
   safe('kontakt', () => {
     const btn = $('#copy-btn');
@@ -779,7 +710,7 @@
   });
 
   /* ---------------------------------------------------------------
-     12. Skærmbilleder af værktøjerne (kun hvis stien er udfyldt) + lightbox
+     11. Skærmbilleder af værktøjerne (kun hvis stien er udfyldt) + lightbox
      --------------------------------------------------------------- */
   safe('skærmbilleder', () => {
     const box = $('#lightbox');
@@ -816,7 +747,7 @@
   });
 
   /* ---------------------------------------------------------------
-     13. 3D-huset: lagknapper og adskil/saml. Indlæses efter siden.
+     12. 3D-huset: lagknapper og adskil/saml. Indlæses efter siden.
      --------------------------------------------------------------- */
   safe('hus', () => {
     const stage = $('#stage');

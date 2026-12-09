@@ -10,7 +10,7 @@ Valg, der afviger fra eller præciserer `BRIEF.md`. Én linje begrundelse pr. va
 - **Siden er fokuspunkter, ikke en lang side.** Hvert fokuspunkt fylder én skærm, zoomer i fokus ved scroll, og de fleste detaljer ligger bag en knap eller hover. Det erstatter briefens opbygning med almindelig scroll, fastgjort vandret tidslinje og afsløringer ved scroll.
 - **Fokuspunkt 2 har Joels egen sætning som overskrift.** "Jeg vil arbejde med det, jeg interesserer mig for: de digitale processer bag projekteringen." Den tidligere overskrift står nu i teksten under.
 - **Der står ikke, at Joel ikke kan kode.** Teksten siger kun, at værktøjerne bygges med Claude Code.
-- **Fokuspunkt 8 er kort og neutralt.** Det siger, at siden og værktøjerne er udviklet med Claude Code i en iterativ proces med mange runder. Det forklarer ikke, hvordan Joel gør.
+- **Fokuspunktet "Sådan er siden lavet" er fjernet.** Joel vurderede, at det ikke tilføjer noget relevant til ansøgningen. Begge sider har nu otte fokuspunkter. Terminalen med git-historikken og linket til GitHub-repoet forsvandt med det. "Lavet med AI" står stadig i topbjælken.
 - **Joel og hans kolleger bruger værktøjerne i dag.** Oplyst af Joel. Det står ved værktøjerne.
 - **Demoerne er kopier af appernes brugerflade med eksempeldata.** En illustration, der ikke ligner appen, er forkert at vise. Kopierne følger skærmbillederne og er mærket "Kopi · eksempeldata". Det erstatter briefens mærkat "Illustration".
 - **Skærmbilleder af de rigtige apps er med.** I KNtool-billedet er kundenavne, adresse og filsti sløret direkte i billedfilen. Teksten bruger de funktioner, billederne viser, men ingen tal eller versionsnumre.
@@ -57,7 +57,6 @@ Nye fakta, oplyst af Joel til NTI-udgaven:
 - **Den animerede udgave er standard for alle.** Joel besluttede det, fordi modtagere kan have "reducér bevægelse" slået til uden at vide det, og de skal ikke risikere at se den simple udgave. Det afviger fra briefens krav om at følge `prefers-reduced-motion`.
 - **Den rolige udgave findes stadig, men kun når man selv vælger den.** `?motion=0` i linket viser den. Besøgende, hvis system beder om mindre bevægelse, får et lille link nederst til højre: "Vis uden animationer". Det er til dem, der bliver dårlige af bevægelse på skærmen.
 - **Git-forfatter er sat lokalt til Joels navn og e-mail.** Der var ingen git-identitet på maskinen.
-- **Terminalen viser historikken til og med næstsidste commit.** En commit kan ikke indeholde sin egen besked på forhånd. Commits, der kun opdaterer selve listen ("Terminal: …"), vises ikke.
 
 ## Designgennemgang
 

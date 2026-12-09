@@ -29,7 +29,6 @@ const CONFIG = {
   foto: "Materiale/Foto.png", // portrætfoto. Tom = en cirkel med "JJ"
   skaermKNtool: "Materiale/kntool.png",   // skærmbillede af den rigtige app. Tom = vises ikke
   skaermRFAtool: "Materiale/rfatool.png", // skærmbillede af den rigtige app. Tom = vises ikke
-  github: "https://github.com/KludensVogter/ansoegning",  // repoet med sidens kode
   goatcounter: "joel-ansoegning" // koden fra goatcounter.com. Tom = ingen statistik
 };
 
@@ -76,7 +75,6 @@ else document.documentElement.classList.add("reduced");
       <a href="#bidrag">Bidrag</a>
       <a href="#vaerktoejer">Værktøjer</a>
       <a href="#kompetencer">Kompetencer</a>
-      <a href="#saadan">Om siden</a>
       <a href="#kontakt">Kontakt</a>
     </nav>
     <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Åbn menu">
@@ -93,14 +91,13 @@ else document.documentElement.classList.add("reduced");
     <a href="#bidrag" style="--i:2">Bidrag</a>
     <a href="#vaerktoejer" style="--i:3">Værktøjer</a>
     <a href="#kompetencer" style="--i:4">Kompetencer</a>
-    <a href="#saadan" style="--i:5">Om siden</a>
-    <a href="#kontakt" style="--i:6">Kontakt</a>
+    <a href="#kontakt" style="--i:5">Kontakt</a>
   </nav>
-  <p class="menu-foot" style="--i:7"><span data-cfg="by">Holstebro</span> · Lavet med AI</p>
+  <p class="menu-foot" style="--i:6"><span data-cfg="by">Holstebro</span> · Lavet med AI</p>
 </div>
 
 <!-- Viser, hvilket fokuspunkt man står ved -->
-<div class="counter" id="counter" aria-hidden="true"><b>01</b><span>/ 09</span><em>Start</em></div>
+<div class="counter" id="counter" aria-hidden="true"><b>01</b><span>/ 08</span><em>Start</em></div>
 
 <!-- Besked i starten: forsvinder, så snart man ruller -->
 <div class="scroll-hint" id="scroll-hint" aria-hidden="true">
@@ -452,33 +449,7 @@ else document.documentElement.classList.add("reduced");
   </div>
 </section>
 
-<!-- ============ 8 · SÅDAN ER SIDEN LAVET ============ -->
-<section class="scene" id="saadan" data-scene data-tone="panel" data-title="Om siden">
-  <div class="scene-inner container made sheet-host">
-    <div class="made-text sheet-main">
-      <p class="label" data-in style="--i:0">Sådan er siden lavet</p>
-      <h2 class="h2" data-mask><span>Udviklet i mange runder</span></h2>
-      <p class="lede" data-in style="--i:2">Jeg har udviklet siden med Claude Code. Det er en iterativ proces med mange runder af test og rettelser.</p>
-      <p class="made-note" data-in style="--i:3">Samme arbejdsmetode bruger jeg, når jeg udvikler mine Revit-værktøjer.</p>
-      <div class="tool-actions" data-in style="--i:4">
-        <button class="btn btn-primary sheet-open" type="button"><span>Se git-historikken</span></button>
-      </div>
-      <p data-in style="--i:4" id="github-wrap" hidden><a class="link" id="github-link" href="#" rel="noopener">Se koden på GitHub</a></p>
-    </div>
-    <div class="made-side sheet" id="term-wrap" data-in style="--i:2">
-      <div class="term-head">
-        <p class="term-cap">Sidens git-historik</p>
-        <button class="sheet-close" type="button" aria-label="Luk historikken"><span class="plus is-x"></span></button>
-      </div>
-      <div class="term" id="term" role="img" aria-label="Terminalvindue, der viser sidens git-historik">
-        <div class="term-bar"><i></i><i></i><i></i><span>ansoegning · git</span></div>
-        <div class="term-body" id="term-body" aria-hidden="true"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 9 · KONTAKT ============ -->
+<!-- ============ 8 · KONTAKT ============ -->
 <section class="scene contact" id="kontakt" data-scene data-title="Kontakt">
   <div class="scene-inner container">
     <p class="label" data-in style="--i:0">Kontakt</p>
