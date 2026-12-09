@@ -28,7 +28,9 @@
     ['37ebbc2', 'Animationer er standard for alle, rolig udgave kun efter eget valg'],
     ['b2334f3', '3D-hus: rem og spær i Konstruktion, taget i Arkitekt, fagmodellen Tag fjernet'],
     ['0320753', 'NTI-udgave på eget link og rettelse af kort på lave telefoner'],
-    ['31d10c5', 'Tydelig besked i starten om at rulle ned eller swipe']
+    ['31d10c5', 'Tydelig besked i starten om at rulle ned eller swipe'],
+    ['5890dd6', 'Klar til besøgsstatistik med GoatCounter, når koden er udfyldt'],
+    ['e20d0ae', 'Besøgsstatistik med GoatCounter slået til']
   ];
 
   const $ = (s, r = document) => r.querySelector(s);
